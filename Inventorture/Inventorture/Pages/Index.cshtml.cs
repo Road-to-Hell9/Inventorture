@@ -1,11 +1,37 @@
+using Inventorture.Data;
+using Inventorture.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
 
 namespace Inventorture.Pages;
 
 public class IndexModel : PageModel
 {
-    public void OnGet()
+    private readonly InventoryContext _context;
+
+    public IndexModel(InventoryContext context)
     {
+        _context = context;
+    }
+
+    [BindProperty(SupportsGet = true)]
+    public string? SearchTerm { get; set; }
+
+    public IList<Item> Items { get; set; } = new List<Item>();
+
+    public async Task OnGetAsync()
+    {
+        var query = _context.Items.AsNoTracking();
+
+        if (!string.IsNullOrWhiteSpace(SearchTerm))
+        {
+            query = query.Where(item =>
+                item.Name.Contains(SearchTerm));
+        }
+
+        Items = await query
+            .OrderBy(item => item.Name)
+            .ToListAsync();
     }
 }
