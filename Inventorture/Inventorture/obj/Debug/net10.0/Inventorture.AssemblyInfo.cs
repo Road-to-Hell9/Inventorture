@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Inventorture")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d41570a8de5ed51347a2a9e475d1a8a840b25ca4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6123b94c78826e26f44e616729d1ec9d613d5901")]
 [assembly: System.Reflection.AssemblyProductAttribute("Inventorture")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Inventorture")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
