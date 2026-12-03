@@ -8,10 +8,10 @@ html {
   }
 }
 
-.btn:focus, 
-.btn:active:focus, 
-.btn-link.nav-link:focus, 
-.form-control:focus, 
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
 .form-check-input:focus {
   box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
@@ -25,13 +25,13 @@ body {
   margin-bottom: 0;
 }
 
-.form-floating > .form-control-plaintext::placeholder, 
+.form-floating > .form-control-plaintext::placeholder,
 .form-floating > .form-control::placeholder {
   color: var(--bs-secondary-color);
   text-align: end;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, 
+.form-floating > .form-control-plaintext:focus::placeholder,
 .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
@@ -39,7 +39,7 @@ body {
    MAIN GRID LAYOUT
 ================= */
 .main-layout {
- display: grid;
+  display: grid;
   grid-template-rows: 100px 1fr 60px;
   min-height: 80vh;
 }
@@ -153,7 +153,7 @@ SCROLLABLE RESULTS BOX
 .results-box {
   width: 100%;
   max-width: 900px;
-  
+
   height: 350px;
 
   border: 1px solid #ccc;
