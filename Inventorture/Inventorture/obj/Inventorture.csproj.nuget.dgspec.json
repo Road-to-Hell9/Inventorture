@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/home/andri/Schreibtisch/fh/prt/Inventorture/Inventorture/Inventorture/Inventorture.csproj": {}
+    "C:\\Users\\chris\\Documents\\GitHub\\Inventorture\\Inventorture\\Inventorture\\Inventorture.csproj": {}
   },
   "projects": {
-    "/home/andri/Schreibtisch/fh/prt/Inventorture/Inventorture/Inventorture/Inventorture.csproj": {
+    "C:\\Users\\chris\\Documents\\GitHub\\Inventorture\\Inventorture\\Inventorture\\Inventorture.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/andri/Schreibtisch/fh/prt/Inventorture/Inventorture/Inventorture/Inventorture.csproj",
+        "projectUniqueName": "C:\\Users\\chris\\Documents\\GitHub\\Inventorture\\Inventorture\\Inventorture\\Inventorture.csproj",
         "projectName": "Inventorture",
-        "projectPath": "/home/andri/Schreibtisch/fh/prt/Inventorture/Inventorture/Inventorture/Inventorture.csproj",
-        "packagesPath": "/home/andri/.nuget/packages/",
-        "outputPath": "/home/andri/Schreibtisch/fh/prt/Inventorture/Inventorture/Inventorture/obj/",
+        "projectPath": "C:\\Users\\chris\\Documents\\GitHub\\Inventorture\\Inventorture\\Inventorture\\Inventorture.csproj",
+        "packagesPath": "C:\\Users\\chris\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\chris\\Documents\\GitHub\\Inventorture\\Inventorture\\Inventorture\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/andri/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\chris\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -76,7 +76,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/home/andri/.dotnet/sdk/10.0.404/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Users\\chris\\.dotnet\\sdk\\10.0.402/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
