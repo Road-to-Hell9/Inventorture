@@ -541,4 +541,4 @@ C:\Users\User\Desktop\Inventorture\Inventorture\Inventorture\obj\Debug\net10.0\r
 C:\Users\User\Desktop\Inventorture\Inventorture\Inventorture\obj\Debug\net10.0\Inventorture.pdb
 C:\Users\User\Desktop\Inventorture\Inventorture\Inventorture\obj\Debug\net10.0\Inventorture.genruntimeconfig.cache
 C:\Users\User\Desktop\Inventorture\Inventorture\Inventorture\obj\Debug\net10.0\ref\Inventorture.dll
-C:\Users\User\Desktop\Inventorture\Inventorture\Inventorture\obj\Debug\net10.0\compressed\saqehzvgfg-{0}-y6pqgc1x3k-y6pqgc1x3k.gz
+C:\Users\User\Desktop\Inventorture\Inventorture\Inventorture\obj\Debug\net10.0\compressed\saqehzvgfg-{0}-0g0gcxngtx-0g0gcxngtx.gz
