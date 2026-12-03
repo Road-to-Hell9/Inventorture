@@ -541,4 +541,4 @@ C:\Users\User\Desktop\Inventorture\Inventorture\Inventorture\obj\Debug\net10.0\c
 C:\Users\User\Desktop\Inventorture\Inventorture\Inventorture\obj\Debug\net10.0\compressed\e1egq5ghpf-{0}-mlv21k5csn-mlv21k5csn.gz
 C:\Users\User\Desktop\Inventorture\Inventorture\Inventorture\obj\Debug\net10.0\compressed\kht4elh23l-{0}-ncu5su8gwe-ncu5su8gwe.gz
 C:\Users\User\Desktop\Inventorture\Inventorture\Inventorture\obj\Debug\net10.0\compressed\g9g4m3cb2o-{0}-ncu5su8gwe-ncu5su8gwe.gz
-C:\Users\User\Desktop\Inventorture\Inventorture\Inventorture\obj\Debug\net10.0\compressed\saqehzvgfg-{0}-bghb64g5y6-bghb64g5y6.gz
+C:\Users\User\Desktop\Inventorture\Inventorture\Inventorture\obj\Debug\net10.0\compressed\saqehzvgfg-{0}-nolto3es1g-nolto3es1g.gz

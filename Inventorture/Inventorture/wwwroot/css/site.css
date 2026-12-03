@@ -147,3 +147,26 @@ SEARCH BAR
     flex-direction: column;
   }
 }
+/* 
+SCROLLABLE RESULTS BOX
+*/
+.results-box {
+  width: 100%;
+  max-width: 900px;
+  
+  height: 350px;
+
+  border: 1px solid #ccc;
+  border-radius: 12px;
+
+  background-color: white;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Results content */
+
+.results-content {
+  padding: 20px;
+}
