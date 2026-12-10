@@ -27,7 +27,7 @@ public class IndexModel : PageModel
         if (!string.IsNullOrWhiteSpace(SearchTerm))
         {
             query = query.Where(item =>
-                item.Name.Contains(SearchTerm));
+                EF.Functions.Like(item.Name, $"%{SearchTerm}%"));
         }
 
         Items = await query
