@@ -29,14 +29,17 @@
             </div>
 
             <div class="results-content">
-                @foreach (var item in Model.Items)
+                @if (Model.Items.Any())
                 {
-                    <div class="result-item">
-                        <div class="product-name">@item.Name</div>
-                        <div class="product-position">@item.Position</div>
-                        <div class="product-quantity">@item.Quantity</div>
-                    </div>
-                    //<p>@item.Name | @item.Position | @item.Quantity</p>
+                    @foreach (var item in Model.Items)
+                    {
+                        <div class="result-item">
+                            <div class="product-name">@item.Name</div>
+                            <div class="product-position">@item.Position</div>
+                            <div class="product-quantity">@item.Quantity</div>
+                        </div>
+                        //<p>@item.Name | @item.Position | @item.Quantity</p>
+                    }
                 }
             </div>
         </section>
