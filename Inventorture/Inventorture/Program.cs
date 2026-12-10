@@ -68,14 +68,6 @@ app.MapStaticAssets();
 app.MapRazorPages()
     .WithStaticAssets();
 
-await using (var scope = app.Services.CreateAsyncScope())
-{
-    var dbContext = scope.ServiceProvider
-        .GetRequiredService<InventoryContext>();
-
-    await dbContext.Database.MigrateAsync();
-}
-
 app.MapPost("/api/auth/login", async (LoginRequest req, InventoryContext db,
     IPasswordHasher<User> hasher, HttpContext http) =>
 {
@@ -87,11 +79,12 @@ app.MapPost("/api/auth/login", async (LoginRequest req, InventoryContext db,
     var principal = new ClaimsPrincipal(new ClaimsIdentity(new[]
     {
         new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
-        new Claim(ClaimTypes.Name, user.Username)
+        new Claim(ClaimTypes.Name, user.Username),
+        new Claim(ClaimTypes.Role, user.Role)
     }, CookieAuthenticationDefaults.AuthenticationScheme));
 
     await http.SignInAsync(principal, new AuthenticationProperties { IsPersistent = true });
-    return Results.Ok(new { username = user.Username });
+    return Results.Ok(new { username = user.Username, role = user.Role });
 });
 
 app.MapPost("/api/auth/logout", async (HttpContext http) =>
@@ -102,7 +95,7 @@ app.MapPost("/api/auth/logout", async (HttpContext http) =>
 
 app.MapGet("/api/auth/me", (HttpContext http) =>
     http.User.Identity?.IsAuthenticated == true
-        ? Results.Ok(new { username = http.User.Identity.Name })
+        ? Results.Ok(new { username = http.User.Identity.Name, role = http.User.FindFirstValue(ClaimTypes.Role) })
         : Results.Unauthorized());
 
 app.Run();

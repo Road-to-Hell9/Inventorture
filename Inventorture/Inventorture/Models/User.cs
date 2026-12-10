@@ -15,4 +15,7 @@ public class User
     public string PasswordHash { get; set; } = "";
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    
+    [Required, MaxLength(50)]
+    public string Role { get; set; } = "User";
 }
