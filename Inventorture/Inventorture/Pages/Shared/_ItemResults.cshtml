@@ -1,0 +1,17 @@
+@model IEnumerable<Inventorture.Models.Item>
+
+@if (Model.Any())
+{
+    @foreach (var item in Model)
+    {
+        <div class="result-item">
+            <div class="product-name">@item.Name</div>
+            <div class="product-position">@item.Position</div>
+            <div class="product-quantity">@item.Quantity</div>
+        </div>
+    }
+}
+else
+{
+    <p>No items found.</p>
+}

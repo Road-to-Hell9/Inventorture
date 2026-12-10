@@ -9,16 +9,17 @@
     
     <Main class="center">
         <section class="search-box">
-            <form method="get" class="search-container">
+            <div class="search-container">
+                
                 <input type="text"
-                       asp-for="SearchTerm"
+                       id="searchInput"
                        placeholder="Search inventory..."
                        class="search-input"/>
+            </div>
 
-                <button type="submit" class="search-button">
-                    Search
-                </button>
-            </form>
+            <input type="hidden"
+                   id="searchUrl"
+                   value="@Url.Page("/Index", "Search")" />
         </section>
         <section class="results-box">
             
@@ -29,17 +30,14 @@
             </div>
 
             <div class="results-content">
-                @foreach (var item in Model.Items)
-                {
-                    <div class="result-item">
-                        <div class="product-name">@item.Name</div>
-                        <div class="product-position">@item.Position</div>
-                        <div class="product-quantity">@item.Quantity</div>
-                    </div>
-                    //<p>@item.Name | @item.Position | @item.Quantity</p>
-                }
+                <div class="results-content" id="searchResults">
+                    <partial name="_ItemResults" model="Model.Items" />
+                </div>
             </div>
         </section>
+        @section Scripts {
+            <script src="~/js/search.js" asp-append-version="true"></script>
+        }
     </main>
 
     <footer class="south">

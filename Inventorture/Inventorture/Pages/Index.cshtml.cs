@@ -39,4 +39,21 @@ public class IndexModel : PageModel
         Console.WriteLine($"Gefundene Einträge: {Items.Count}");
     }
     
+    public async Task<IActionResult> OnGetSearchAsync(string? searchTerm)
+    {
+        var query = _context.Items.AsNoTracking();
+
+        if (!string.IsNullOrWhiteSpace(searchTerm))
+        {
+            query = query.Where(item =>
+                EF.Functions.Like(item.Name, $"%{searchTerm}%"));
+        }
+
+        var items = await query
+            .OrderBy(item => item.Name)
+            .ToListAsync();
+
+        return Partial("_ItemResults", items);
+    }
+    
 }
