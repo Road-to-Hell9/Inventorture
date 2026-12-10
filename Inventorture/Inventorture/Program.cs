@@ -34,4 +34,12 @@ app.MapStaticAssets();
 app.MapRazorPages()
     .WithStaticAssets();
 
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    var dbContext = scope.ServiceProvider
+        .GetRequiredService<InventoryContext>();
+
+    await dbContext.Database.MigrateAsync();
+}
+
 app.Run();
