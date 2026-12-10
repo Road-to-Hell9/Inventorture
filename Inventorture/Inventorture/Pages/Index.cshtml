@@ -62,6 +62,10 @@
             <input type="hidden"
                    id="searchUrl"
                    value="@Url.Page("/Index", "Search")" />
+            
+            <button type="button" id="addItemButton">
+                + Add Item
+            </button>
         </section>
         <section class="results-box">
             
@@ -132,6 +136,7 @@
             <script src="~/js/search.js" asp-append-version="true"></script>
             <script src="~/js/login.js" asp-append-version="true"></script>
             <script src="~/js/itemPopup.js" asp-append-version="true"></script>
+            <script src="~/js/inventory.js" asp-append-version="true"></script>
         }
     </main>
 
@@ -140,3 +145,11 @@
     </footer>
 
 </div>
+
+<div id="modalContainer"></div>
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+}

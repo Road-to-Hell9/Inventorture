@@ -6,14 +6,30 @@
     {
         <div class="result-item"
              data-id="@item.Id"
-             data-name="@item.Name"
-             data-position="@item.Position"
-             data-quantity="@item.Quantity">
-            
-            <div>@item.Name</div>
-            <div>@item.Position</div>
-            <div>@item.Quantity</div>
+             role="button"
+             tabindex="0">
+
+            <div class="product-name">
+                @item.Name
+            </div>
+
+            <div class="product-position">
+                @item.Position
+            </div>
+
+            <div class="product-quantity">
+                @item.Quantity
+            </div>
+
         </div>
+        
+        <button type="button"
+                class="details-button"
+                data-name="@item.Name"
+                data-position="@item.Position"
+                data-quantity="@item.Quantity">
+            Modifizieren
+        </button>
     }
 }
 else

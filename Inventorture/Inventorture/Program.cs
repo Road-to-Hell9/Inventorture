@@ -41,12 +41,6 @@ await using (var scope = app.Services.CreateAsyncScope())
 
 app.UseAuthentication();
 
-using (var scope = app.Services.CreateScope())
-{
-    var db = scope.ServiceProvider.GetRequiredService<InventoryContext>();
-    db.Database.EnsureCreated();
-}
-
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
@@ -61,6 +55,7 @@ app.UseRouting();
 
 app.UseAuthorization();
 
+app.UseStaticFiles();
 app.MapStaticAssets();
 app.MapRazorPages()
     .WithStaticAssets();

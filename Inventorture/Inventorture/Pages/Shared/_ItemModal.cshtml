@@ -1,0 +1,69 @@
+@model Inventorture.Models.Item
+
+<div class="modal-window" id="inventoryModal">
+
+    <div class="modal-header" id="modalHeader">
+        <h2>@(Model.Id == 0 ? "Add Item" : "Edit Item")</h2>
+
+        <button type="button" id="closeModal">
+            &times;
+        </button>
+    </div>
+
+    <form method="post"
+          asp-page-handler="Save"
+          id="itemForm">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden"
+               name="Input.Id"
+               value="@Model.Id" />
+
+        <div class="modal-body">
+
+            <label for="itemName">Product Name</label>
+            <input id="itemName"
+                   name="Input.Name"
+                   value="@Model.Name"
+                   required />
+
+            <label for="itemPosition">Position</label>
+            <input id="itemPosition"
+                   name="Input.Position"
+                   value="@Model.Position"
+                   required />
+
+            <label for="itemQuantity">Quantity</label>
+            <input id="itemQuantity"
+                   name="Input.Quantity"
+                   type="number"
+                   min="0"
+                   value="@Model.Quantity"
+                   required />
+
+        </div>
+
+        <div class="modal-footer">
+
+            @if (Model.Id != 0)
+            {
+                <button type="button"
+                        id="deleteItem"
+                        class="delete-button">
+                    Delete
+                </button>
+            }
+
+            <button type="button" id="cancelModal">
+                Cancel
+            </button>
+
+            <button type="submit" class="save-button">
+                Save
+            </button>
+
+        </div>
+    </form>
+
+</div>
