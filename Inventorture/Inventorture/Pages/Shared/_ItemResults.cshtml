@@ -9,6 +9,14 @@
             <div class="product-position">@item.Position</div>
             <div class="product-quantity">@item.Quantity</div>
         </div>
+        
+        <button type="button"
+                class="details-button"
+                data-name="@item.Name"
+                data-position="@item.Position"
+                data-quantity="@item.Quantity">
+            Modifizieren
+        </button>
     }
 }
 else
