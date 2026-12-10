@@ -33,5 +33,10 @@ public class IndexModel : PageModel
         Items = await query
             .OrderBy(item => item.Name)
             .ToListAsync();
+        
+        Items = await query.ToListAsync();
+
+        Console.WriteLine($"Gefundene Einträge: {Items.Count}");
     }
+    
 }
