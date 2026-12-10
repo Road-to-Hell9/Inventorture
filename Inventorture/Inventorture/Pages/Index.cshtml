@@ -72,14 +72,66 @@
             </div>
 
             <div class="results-content">
-                <div class="results-content" id="searchResults">
+                <div id="searchResults">
                     <partial name="_ItemResults" model="Model.Items" />
                 </div>
             </div>
         </section>
+        <div id="itemPopup" class="item-popup">
+            
+            <div class="item-popup-content">
+                
+                <div class="popup-header">
+                    <h2>Edit Inventory Item</h2>
+                    <span class="popup-subtitle">Modify product information</span>
+                </div>
+                
+                <div class="popup-form">
+                    
+                    <input type="hidden" id="popupId">
+
+                    <div class="form-group">
+                        <label>Product Name</label>
+                        <input type="text" placeholder="Product Name">
+                        <input type="text" id="popupName" placeholder="Product Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Position</label>
+                        <input type="text" placeholder="Storage Position">
+                        <input type="text" id="popupPosition" placeholder="Storage Position">
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" placeholder="Quantity">
+                        <input type="number" id="popupQuantity" placeholder="Quantity">
+                    </div>
+                    
+                </div>
+                
+                <div class="popup-actions">
+
+                    <button type="button" class="delete-button">
+                        Delete Item
+                    </button>
+
+                    <div>
+                        <button type="button" class="cancel-button">
+                            Cancel
+                        </button>
+
+                        <button type="button" class="save-button">
+                            Save Changes
+                        </button>
+                    </div>
+
+                </div>
+                
+            </div>
+        </div>
         @section Scripts {
             <script src="~/js/search.js" asp-append-version="true"></script>
             <script src="~/js/login.js" asp-append-version="true"></script>
+            <script src="~/js/itemPopup.js" asp-append-version="true"></script>
         }
     </main>
 

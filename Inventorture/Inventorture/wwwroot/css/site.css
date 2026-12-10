@@ -391,10 +391,19 @@ SCROLLABLE RESULTS BOX
   align-items: center;
   
   padding: 15px 20px;
-  
   border: 1px solid #ccc;
   border-radius: 8px;
+  
   background-color: white;
+  
+  cursor: pointer;
+  transition: box-shadow 0.2s ease,
+  transfrom 0.2s ease; 
+}
+
+.result-item:hover {
+  background-color: #616a80;
+  transform: scale(1.01);
 }
 
 /*Column Styling*/
@@ -408,4 +417,125 @@ SCROLLABLE RESULTS BOX
 
 .product-quantity{
   font-weight: bold;
+}
+
+
+/*POPUP*/
+.item-popup {
+  display: none;
+
+  position: fixed;
+  inset: 0;
+
+  background-color: rgba(0, 0, 0, 0.65);
+
+  justify-content: center;
+  align-items: center;
+
+  z-index: 2000;
+}
+
+/* Popup Window */
+.item-popup-content {
+  width: 90%;
+  max-width: 500px;
+
+  padding: 30px;
+
+  background-color: white;
+  color: #1e293b;
+
+  border-radius: 12px;
+
+  box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+}
+
+/* Header */
+.popup-header {
+  margin-bottom: 30px;
+}
+
+.popup-header h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.popup-subtitle {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Form */
+.popup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-group label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.form-group input {
+  padding: 12px;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+
+  font-size: 15px;
+}
+
+/* Actions */
+.popup-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: 35px;
+  gap: 10px;
+}
+
+.popup-actions button {
+  padding: 10px 16px;
+
+  border: none;
+  border-radius: 6px;
+
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.delete-button {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.cancel-button {
+  background-color: #e2e8f0;
+  color: #334155;
+  margin-right: 5px;
+}
+
+.save-button {
+  background-color: #2563eb;
+  color: white;
+}
+
+.delete-button:hover {
+  background-color: #fecaca;
+}
+
+.cancel-button:hover {
+  background-color: #cbd5e1;
+}
+
+.save-button:hover {
+  background-color: #1d4ed8;
 }
