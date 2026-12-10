@@ -6,7 +6,41 @@
 
 <div class="text-center">
     <h1 class="north">Inventory Management</h1>
-    
+    <button type="button" class="login-button" onclick="openLogin()">
+        Login
+    </button>
+    <div id="loginPopup" class="login-overlay">
+
+        <div class="login-modal">
+
+            <button type="button" class="close-button"
+                    onclick="closeLogin()">
+                &times;
+            </button>
+
+            <h2>Login</h2>
+            <p>Please enter your credentials.</p>
+
+            <form id="loginForm">
+
+                <label for="username">Username</label>
+                <input type="text"
+                       id="username"
+                       placeholder="Enter username"
+                       required />
+
+                <label for="password">Password</label>
+                <input type="password"
+                       id="password"
+                       placeholder="Enter password"
+                       required />
+
+                <button type="submit" class="login-submit">
+                    Sign In
+                </button>
+            </form>
+        </div>
+    </div>
     <Main class="center">
         <section class="search-box">
             <div class="search-container">
