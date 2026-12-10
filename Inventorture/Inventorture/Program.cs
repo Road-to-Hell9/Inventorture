@@ -13,11 +13,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorPages();
 builder.Services.AddDbContext<InventoryContext>(options => options.UseSqlite(builder.Configuration.GetConnectionString("InventoryDb")));
-
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
-
-builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(o =>
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(o =>
     {
         o.Cookie.Name = "inv.auth";
         o.Cookie.HttpOnly = true;
