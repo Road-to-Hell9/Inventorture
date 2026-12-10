@@ -53,10 +53,3 @@ Desktop.ini
 .env.*
 !.env.example
 secrets.json
-
-# SQLite database files (local development)
-*.db
-*.db-shm
-*.db-wal
-*.sqlite
-*.sqlite3
