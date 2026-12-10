@@ -11,3 +11,10 @@ function closeLogin(){
     document.getElementById("loginPopup")
         .style.display = "none"
 }
+
+document.addEventListener("keydown",
+    function(event){
+    if (event.key === "Escape"){
+        closeLogin();
+    }
+});
