@@ -11,6 +11,7 @@ public class InventoryContext : DbContext
     }
 
     public DbSet<Item> Items => Set<Item>();
+    public DbSet<User> Users => Set<User>();
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
