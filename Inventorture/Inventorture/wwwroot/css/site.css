@@ -193,88 +193,6 @@ SOUTH
   cursor: pointer;
   color: #555;
 }
-/* ===========
-   DARK-MODE Button
-============ */
-.dark-mode-button {
-  position: fixed;
-  left: 20px;
-  top: 5px;
-  
-  padding: 10px 18px;
-  
-  color: white;
-  background-color: #080a0e;
-  
-  border: none;
-  border-radius: 6px;
-  
-  cursor: pointer;
-}
-.dark-mode-button:hover {
-  background-color: #000000;
-}
-
-/*Dark mode change*/
-body.dark-mode {
-  background-color: #080a0e;
-  color: white;
-}
-body.dark-mode .navbar {
-  background-color: #0f172a !important;
-  border-bottom: 1px solid #475569;
-}
-body.dark-mode .navbar .navbar-brand,
-body.dark-mode .navbar .navbar-link {
-  color: #f1f5f9;
-}
-body.dark-mode .north {
-  background-color: #080a0e;
-  color: white;
-}
-
-body.dark-mode .center{
-  background-color: #080a0e;
-}
-
-body.dark-mode .search-box,
-body.dark-mode .results-box{
-  background-color: #080a0e;
-  border-color: #475569;
-}
-body.dark-mode .search-input{
-  background-color: #080a0e;
-  border-color: #475569;
-  color: white;
-}
-body.dark-mode .result-item{
-  background-color: #1e293b;
-  border-color: #475569;
-  color: white;
-}
-
-body.dark-mode .product-position{
-  background-color: #080a0e;
-}
-
-body.dark-mode .south{
-  background-color: #0f172a;
-}
-
-body.dark-mode .login-modal{
-  background-color: #080a0e;
-  color: white;
-}
-
-body.dark-mode .login-modal p {
-  color: white;
-}
-
-body.dark-mode .login-modal input{
-  background-color: #080a0e;
-  color: white;
-  border-color: #475569;
-}
 
 /* ===========
    SEARCH BOX
@@ -346,7 +264,7 @@ SCROLLABLE RESULTS BOX
 
   display: flex;
   flex-direction: column;
-  
+
   border: 1px solid #ccc;
   border-radius: 12px;
   background-color: white;
@@ -358,11 +276,11 @@ SCROLLABLE RESULTS BOX
 .results-header {
   display: grid;
   grid-template-columns: 2fr 1fr 0.7fr;
-  
+
   flex-shrink: 0;
-  
+
   padding: 15px 20px;
-  
+
   background-color: #1e293b;
   color: white;
   font-weight: bold;
@@ -374,12 +292,12 @@ SCROLLABLE RESULTS BOX
   display: flex;
   flex-direction: column;
   gap: 10px;
-  
+
   padding: 15px;
-  
+
   flex: 1;
   min-height: 0;
-  
+
   overflow-y: auto;
   overflow-x: hidden;
 }
@@ -389,9 +307,27 @@ SCROLLABLE RESULTS BOX
   flex-direction: column;
   gap: 10px;
 }
+#addItemButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
+  padding: 15px 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+
+  background-color: white;
+
+  cursor: pointer;
+  transition: box-shadow 0.2s ease,
+  transfrom 0.2s ease;
+}
 .result-item {
   flex-shrink: 0;
+}
+#addItemButton:hover {
+  background-color: #616a80;
+  transform: scale(1.01);
 }
 
 /*result-rows*/
@@ -399,16 +335,16 @@ SCROLLABLE RESULTS BOX
   display: grid;
   grid-template-columns: 2fr 1fr 0.7fr;
   align-items: center;
-  
+
   padding: 15px 20px;
   border: 1px solid #ccc;
   border-radius: 8px;
-  
+
   background-color: white;
-  
+
   cursor: pointer;
   transition: box-shadow 0.2s ease,
-  transfrom 0.2s ease; 
+  transfrom 0.2s ease;
 }
 
 .result-item:hover {
@@ -548,4 +484,144 @@ SCROLLABLE RESULTS BOX
 
 .save-button:hover {
   background-color: #1d4ed8;
+}
+
+/* ==================================================================
+   DARK-MODE Button
+============ */
+.dark-mode-button {
+  position: fixed;
+  left: 20px;
+  top: 5px;
+  
+  padding: 10px 18px;
+  
+  color: white;
+  background-color: #080a0e;
+  
+  border: none;
+  border-radius: 6px;
+  
+  cursor: pointer;
+}
+.dark-mode-button:hover {
+  background-color: #000000;
+}
+
+/*Dark mode change*/
+body.dark-mode {
+  background-color: #080a0e;
+  color: white;
+}
+body.dark-mode .navbar {
+  background-color: #0f172a !important;
+  border-bottom: 1px solid #475569;
+}
+body.dark-mode .navbar .navbar-brand,
+body.dark-mode .navbar .navbar-link {
+  color: #f1f5f9;
+}
+body.dark-mode .north {
+  background-color: #080a0e;
+  color: white;
+}
+
+body.dark-mode .center{
+  background-color: #080a0e;
+}
+
+body.dark-mode .search-box,
+body.dark-mode .results-box{
+  background-color: #080a0e;
+  border-color: #475569;
+}
+body.dark-mode .search-input{
+  background-color: #080a0e;
+  border-color: #475569;
+  color: white;
+}
+body.dark-mode .result-item{
+  background-color: #1e293b;
+  border-color: #475569;
+  color: white;
+}
+body.dark-mode .result-item:hover{
+  background-color: #323c55;
+  border-color: #475569;
+  color: white;
+}
+
+body.dark-mode #addItemButton{
+  background-color: #1e293b;
+  border-color: #475569;
+  color: white;
+}
+body.dark-mode #addItemButton:hover {
+  background-color: #323c55;
+  border-color: #475569;
+  color: white;
+}
+
+body.dark-mode .product-position{
+  color: white;
+}
+
+body.dark-mode .south{
+  background-color: #0f172a;
+}
+
+body.dark-mode .login-modal{
+  background-color: #080a0e;
+  color: white;
+}
+
+body.dark-mode .login-modal p {
+  color: white;
+}
+
+body.dark-mode .login-modal input{
+  background-color: #080a0e;
+  color: white;
+  border-color: #475569;
+}
+
+body.dark-mode .item-popup-content {
+  background-color: #080a0e;
+  color: white;
+}
+
+body.dark-mode .popup-form {
+  background-color: #080a0e;
+  color: white;
+}
+body.dark-mode .popup-header h2 {
+  margin: 0;
+  font-size: 24px;
+  color: white;
+  background-color: #080a0e;
+}
+
+body.dark-mode .popup-subtitle {
+  color: white;
+  background-color: #080a0e;
+  font-size: 14px;
+}
+body.dark-mode .popup-form {
+  background-color: #080a0e;
+  color: white;
+}
+
+body.dark-mode .form-group {
+  background-color: #080a0e;
+  color: white;
+}
+
+body.dark-mode .form-group label {
+  color: white;
+}
+
+body.dark-mode .form-group input {
+  background-color: #080a0e;
+  color: white;
+  border-color: #475569;
 }
