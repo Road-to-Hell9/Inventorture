@@ -3,6 +3,7 @@ using Inventorture.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace Inventorture.Pages;
 
@@ -59,9 +60,12 @@ public class IndexModel : PageModel
     
     public async Task<IActionResult> OnPostSaveAsync()
     {
+        Input.Name = Input.Name?.Trim() ?? "";
+        Input.Position = Input.Position?.Trim() ?? "";
+
         if (string.IsNullOrWhiteSpace(Input.Name) ||
             string.IsNullOrWhiteSpace(Input.Position) ||
-            Input.Quantity < 0)
+            !ModelState.IsValid)
         {
             return BadRequest("Invalid item data.");
         }
@@ -115,7 +119,13 @@ public class IndexModel : PageModel
 public class ItemInput
 {
     public int Id { get; set; }
+
+    [Required, MaxLength(200)]
     public string Name { get; set; } = string.Empty;
-    public string Position  { get; set; } = string.Empty;
+
+    [Required, MaxLength(100)]
+    public string Position { get; set; } = string.Empty;
+
+    [Range(0, 1_000_000)]
     public int Quantity { get; set; } = 1;
 }
