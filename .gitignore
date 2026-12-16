@@ -53,3 +53,8 @@ Desktop.ini
 .env.*
 !.env.example
 secrets.json
+
+#DB
+*.db
+*.db-shm
+*.db-wal

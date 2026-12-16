@@ -38,7 +38,7 @@ await using (var scope = app.Services.CreateAsyncScope())
     var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher<User>>();
     if (!await db.Users.AnyAsync())
     {
-        var u = new User { Username = "admin" };
+        var u = new User { Username = "admin", Role = "Admin"};
         u.PasswordHash = hasher.HashPassword(u, "password");
         db.Users.Add(u);
         await db.SaveChangesAsync();
