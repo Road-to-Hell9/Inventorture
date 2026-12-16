@@ -19,6 +19,11 @@ public static class DbInitializer
             var admin = new User { Username = "admin", Role = "Admin" };
             admin.PasswordHash = hasher.HashPassword(admin, "password");
             db.Users.Add(admin);
+            
+            var user = new User { Username = "user", Role = "User" };
+            user.PasswordHash = hasher.HashPassword(user, "password");
+            db.Users.Add(user);
+            
         }
 
         if (!await db.Items.AnyAsync())

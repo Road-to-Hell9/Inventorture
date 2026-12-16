@@ -3,20 +3,33 @@
     const form = document.getElementById('loginForm');
     const pw = document.getElementById('password');
     let user = null;
+    let role = null;
 
     function render() {
         btn.textContent = user ? 'Logout (' + user + ')' : 'Login';
+        document.querySelectorAll('.quantity-edit').forEach(element => {
+            element.hidden = !['User', 'Admin'].includes(role);
+        });
+        document.querySelectorAll('.admin-only').forEach(element => {
+            element.hidden = role !== 'Admin';
+        });
     }
 
     fetch('/api/auth/me', { credentials: 'same-origin' })
         .then(r => r.ok ? r.json() : null)
-        .then(d => { user = d ? d.username : null; render(); });
+        .then(d => {
+            user = d ? d.username : null;
+            role = d ? d.role : null;
+            render();
+        });
 
     document.addEventListener('click', async e => {
         if (user && e.target.closest('.login-button')) {
             e.stopPropagation();
             await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
-            user = null; render();
+            user = null;
+            role = null;
+            window.location.reload();
         }
     }, true);
 
@@ -33,10 +46,13 @@
             })
         });
         if (res.ok) {
-            user = (await res.json()).username;
+            const data = await res.json();
+            
+            user = data.username;
+            role = data.role;
             pw.value = '';
-            render();
-            closeLogin();
+            
+            window.location.reload();
         } else {
             pw.setCustomValidity('Wrong username or password');
             pw.reportValidity();
