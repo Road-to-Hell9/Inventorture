@@ -57,27 +57,6 @@ public class IndexModel : PageModel
     [BindProperty]
     public ItemInput Input { get; set; } = new ItemInput();
     
-    public async Task<IActionResult> OnGetModalAsync(int? id)
-    {
-        Item item;
-
-        if (id.HasValue)
-        {
-            item = await _context.Items
-                .AsNoTracking()
-                .FirstOrDefaultAsync(x => x.Id == id.Value);
-
-            if (item == null)
-                return NotFound();
-        }
-        else
-        {
-            item = new Item();
-        }
-
-        return Partial("_ItemModal", item);
-    }
-    
     public async Task<IActionResult> OnPostSaveAsync()
     {
         if (string.IsNullOrWhiteSpace(Input.Name) ||
@@ -131,22 +110,6 @@ public class IndexModel : PageModel
         return new JsonResult(new { success = true });
     }
     
-    public async Task<IActionResult> OnGetResultsAsync(string? searchTerm)
-    {
-        var query = _context.Items.AsNoTracking();
-
-        if (!string.IsNullOrWhiteSpace(searchTerm))
-        {
-            query = query.Where(item =>
-                EF.Functions.Like(item.Name, $"%{searchTerm}%"));
-        }
-
-        var items = await query
-            .OrderBy(item => item.Name)
-            .ToListAsync();
-
-        return Partial("_ItemResults", items);
-    }
 }
 
 public class ItemInput

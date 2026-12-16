@@ -1,11 +1,9 @@
 using Inventorture.Data;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
-using Inventorture.Data;
 using Inventorture.Models;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -45,13 +43,10 @@ await using (var scope = app.Services.CreateAsyncScope())
     }
 }
 
-app.UseAuthentication();
-
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -59,9 +54,9 @@ app.UseHttpsRedirection();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
-app.UseStaticFiles();
 app.MapStaticAssets();
 app.MapRazorPages()
     .WithStaticAssets();

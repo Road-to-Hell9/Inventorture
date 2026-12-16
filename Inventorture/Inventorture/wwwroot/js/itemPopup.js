@@ -1,16 +1,24 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     const popup = document.getElementById("itemPopup");
-    const cancelButton = document.querySelector(".cancel-button");
+    const cancelButton = popup?.querySelector(".cancel-button");
+    const saveButton = popup?.querySelector(".save-button");
+    const deleteButton = popup?.querySelector(".delete-button");
 
     const popupId = document.getElementById("popupId");
     const popupName = document.getElementById("popupName");
     const popupPosition = document.getElementById("popupPosition");
     const popupQuantity = document.getElementById("popupQuantity");
 
+    const addItemButton = document.getElementById("addItemButton");
+    const searchInput = document.getElementById("searchInput");
+    const searchResults = document.getElementById("searchResults");
+    const searchUrl = document.getElementById("searchUrl")?.value;
+
     // Check whether all required elements exist
-    if (!popup || !cancelButton || !popupId ||
-        !popupName || !popupPosition || !popupQuantity) {
+    if (!popup || !cancelButton || !saveButton || !deleteButton ||
+        !popupId || !popupName || !popupPosition || !popupQuantity ||
+        !addItemButton || !searchInput || !searchResults || !searchUrl) {
         console.error("One or more popup elements were not found.");
         return;
     }
@@ -43,12 +51,6 @@ document.addEventListener("DOMContentLoaded", function () {
             popup.style.display = "none";
         }
     });
-    const saveButton = popup.querySelector(".save-button");
-    const deleteButton = popup.querySelector(".delete-button");
-    const addItemButton = document.getElementById("addItemButton");
-    const searchInput = document.getElementById("searchInput");
-    const searchResults = document.getElementById("searchResults");
-    const searchUrl = document.getElementById("searchUrl").value;
 
     const token = () =>
         document.querySelector('input[name="__RequestVerificationToken"]')?.value ?? "";
