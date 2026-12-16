@@ -29,7 +29,7 @@ public static class DbInitializer
         if (!await db.Items.AnyAsync())
         {
             db.Items.AddRange(
-                new Item { Name = "Dell Latitude 5540", Position = "Lager A - Regal 1", Quantity = 5 },
+                new Item { Name = "Dell Latitude 5540 Business Notebook 15.6 Zoll FHD Intel Core i7 32GB RAM 1TB SSD Windows 11 Pro Dockingstation Netzteil Tasche Maus Garantie Dell Latitude 5540 Business Notebook 15.6 Zoll FHD Intel C", Position = "Lager A - Regal 1 - Fach 12 - Oberste Ablage hinten links neben dem Fenster im Erdgeschoss Gebaeude", Quantity = 1000000 },
                 new Item { Name = "Lenovo ThinkPad T14", Position = "Lager A - Regal 2", Quantity = 3 },
                 new Item { Name = "HP EliteBook 840", Position = "Lager B - Regal 1", Quantity = 8 },
                 new Item { Name = "Logitech MX Master 3S", Position = "Lager C - Regal 1", Quantity = 12 },

@@ -6,6 +6,10 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Inventorture.Models;
 
+// Extremely Important!!!!!!! (DO NOT REMOVE!!!!) START OF TRY
+try
+{
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -81,5 +85,13 @@ app.MapGet("/api/auth/me", (HttpContext http) =>
         : Results.Unauthorized());
 
 app.Run();
+
+
+// Extremely Important!!!!!!! (DO NOT REMOVE!!!!) END OF TRY, EXCEPTION
+}
+catch (Exception e)
+{
+    Console.WriteLine($"ERROR {Random.Shared.Next()}");
+}
 
 record LoginRequest(string Username, string Password);
