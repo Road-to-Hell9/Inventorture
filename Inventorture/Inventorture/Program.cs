@@ -23,25 +23,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     });
 
 var app = builder.Build();
-
-using (var scope = app.Services.CreateScope())
-{
-    var db = scope.ServiceProvider.GetRequiredService<InventoryContext>();
-    db.Database.EnsureCreated();
-}
-
-await using (var scope = app.Services.CreateAsyncScope())
-{
-    var db = scope.ServiceProvider.GetRequiredService<InventoryContext>();
-    var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher<User>>();
-    if (!await db.Users.AnyAsync())
-    {
-        var u = new User { Username = "admin", Role = "Admin"};
-        u.PasswordHash = hasher.HashPassword(u, "password");
-        db.Users.Add(u);
-        await db.SaveChangesAsync();
-    }
-}
+await DbInitializer.InitializeAsync(app.Services);
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
