@@ -347,7 +347,9 @@ SCROLLABLE RESULTS BOX
 }
 
 .result-item:hover {
-  background-color: #616a80;
+  background-color: #abb0b6;
+  border-color: #0a53be;
+  border-width: 1.5px;
   transform: scale(1.01);
 }
 #addItemButton:hover {
