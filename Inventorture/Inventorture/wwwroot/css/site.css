@@ -95,7 +95,7 @@ SOUTH
 .login-button{
   position: absolute;
   right: 20px;
-  top: 5px;
+  top: 10px;
 
   padding: 5px 22px;
   background-color: #2563eb;
@@ -283,7 +283,13 @@ SCROLLABLE RESULTS BOX
 
   background-color: #1e293b;
   color: white;
+  border-color : #768398;
+  border-radius: 15px;
   font-weight: bold;
+}
+.results-header-container {
+  padding: 15px;
+  flex-shrink: 0;
 }
 
 /* Results content */
@@ -325,11 +331,6 @@ SCROLLABLE RESULTS BOX
 .result-item {
   flex-shrink: 0;
 }
-#addItemButton:hover {
-  background-color: #616a80;
-  transform: scale(1.01);
-}
-
 /*result-rows*/
 .result-item {
   display: grid;
@@ -351,10 +352,18 @@ SCROLLABLE RESULTS BOX
   background-color: #616a80;
   transform: scale(1.01);
 }
+#addItemButton:hover {
+  background-color: #616a80;
+  transform: scale(1.01);
+}
 
 /*Column Styling*/
 .product-name {
   font-weight: bold;
+  
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .product-position{
@@ -533,7 +542,8 @@ body.dark-mode .center{
 body.dark-mode .search-box,
 body.dark-mode .results-box{
   background-color: #080a0e;
-  border-color: #475569;
+  border-color: #6c7d91;
+  border-radius: 15px;
 }
 body.dark-mode .search-input{
   background-color: #080a0e;
