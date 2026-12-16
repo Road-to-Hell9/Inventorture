@@ -384,6 +384,16 @@ SCROLLABLE RESULTS BOX
   overflow-x: hidden;
 }
 
+#searchResults {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.result-item {
+  flex-shrink: 0;
+}
+
 /*result-rows*/
 .result-item {
   display: grid;

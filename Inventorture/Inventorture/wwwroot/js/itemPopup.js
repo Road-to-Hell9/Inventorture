@@ -22,11 +22,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!item) return;
 
-        popupId.value = item.dataset.id;
-        popupName.value = item.dataset.name;
-        popupPosition.value = item.dataset.position;
-        popupQuantity.value = item.dataset.quantity;
+        const text = sel => item.querySelector(sel).textContent.trim();
 
+        popupId.value = item.dataset.id;
+        popupName.value = text(".product-name");
+        popupPosition.value = text(".product-position");
+        popupQuantity.value = text(".product-quantity");
+        deleteButton.style.display = "";
         popup.style.display = "flex";
     });
 
@@ -40,5 +42,62 @@ document.addEventListener("DOMContentLoaded", function () {
         if (event.key === "Escape") {
             popup.style.display = "none";
         }
+    });
+    const saveButton = popup.querySelector(".save-button");
+    const deleteButton = popup.querySelector(".delete-button");
+    const addItemButton = document.getElementById("addItemButton");
+    const searchInput = document.getElementById("searchInput");
+    const searchResults = document.getElementById("searchResults");
+    const searchUrl = document.getElementById("searchUrl").value;
+
+    const token = () =>
+        document.querySelector('input[name="__RequestVerificationToken"]')?.value ?? "";
+
+    async function refreshResults() {
+        const url = new URL(searchUrl, window.location.origin);
+        url.searchParams.set("searchTerm", searchInput.value);
+        const res = await fetch(url);
+        if (res.ok) searchResults.innerHTML = await res.text();
+    }
+
+    // Save / update
+    saveButton.addEventListener("click", async function () {
+        const fd = new FormData();
+        fd.set("Input.Id", popupId.value || "0");
+        fd.set("Input.Name", popupName.value);
+        fd.set("Input.Position", popupPosition.value);
+        fd.set("Input.Quantity", popupQuantity.value);
+        fd.set("__RequestVerificationToken", token());
+
+        const res = await fetch("?handler=Save", { method: "POST", body: fd });
+        if (!res.ok) { alert("Could not save item."); return; }
+
+        popup.style.display = "none";
+        await refreshResults();
+    });
+
+    // Delete
+    deleteButton.addEventListener("click", async function () {
+        if (!confirm("Are you sure you want to delete this item?")) return;
+
+        const fd = new FormData();
+        fd.set("id", popupId.value);
+        fd.set("__RequestVerificationToken", token());
+
+        const res = await fetch("?handler=Delete", { method: "POST", body: fd });
+        if (!res.ok) { alert("Could not delete item."); return; }
+
+        popup.style.display = "none";
+        await refreshResults();
+    });
+
+    // Add new item
+    addItemButton.addEventListener("click", function () {
+        popupId.value = "";
+        popupName.value = "";
+        popupPosition.value = "";
+        popupQuantity.value = 1;
+        deleteButton.style.display = "none";
+        popup.style.display = "flex";
     });
 });

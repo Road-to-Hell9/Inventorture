@@ -84,7 +84,7 @@
         <div id="itemPopup" class="item-popup">
             
             <div class="item-popup-content">
-                
+                @Html.AntiForgeryToken()
                 <div class="popup-header">
                     <h2>Edit Inventory Item</h2>
                     <span class="popup-subtitle">Modify product information</span>
@@ -96,17 +96,14 @@
 
                     <div class="form-group">
                         <label>Product Name</label>
-                        <input type="text" placeholder="Product Name">
                         <input type="text" id="popupName" placeholder="Product Name">
                     </div>
                     <div class="form-group">
                         <label>Position</label>
-                        <input type="text" placeholder="Storage Position">
                         <input type="text" id="popupPosition" placeholder="Storage Position">
                     </div>
                     <div class="form-group">
                         <label>Quantity</label>
-                        <input type="number" placeholder="Quantity">
                         <input type="number" id="popupQuantity" placeholder="Quantity">
                     </div>
                     
@@ -136,7 +133,6 @@
             <script src="~/js/search.js" asp-append-version="true"></script>
             <script src="~/js/login.js" asp-append-version="true"></script>
             <script src="~/js/itemPopup.js" asp-append-version="true"></script>
-            <script src="~/js/inventory.js" asp-append-version="true"></script>
         }
     </main>
 
