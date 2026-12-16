@@ -275,7 +275,7 @@ SCROLLABLE RESULTS BOX
 /* HEADER*/
 .results-header {
   display: grid;
-  grid-template-columns: 2fr 1fr 0.7fr;
+  grid-template-columns: 2fr 0.85fr 0.85fr;
 
   flex-shrink: 0;
 
@@ -283,8 +283,6 @@ SCROLLABLE RESULTS BOX
 
   background-color: #1e293b;
   color: white;
-  border-color : #768398;
-  border-radius: 15px;
   font-weight: bold;
 }
 .results-header-container {
