@@ -61,9 +61,7 @@ NORTH
 /* 
 CENTER
 */
-
 .center {
-
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -476,6 +474,7 @@ SCROLLABLE RESULTS BOX
 .delete-button {
   background-color: #fee2e2;
   color: #dc2626;
+  border-color: #df0e0e;
 }
 
 .cancel-button {
@@ -556,6 +555,12 @@ body.dark-mode .search-input{
   border-color: #475569;
   color: white;
 }
+body.dark-mode .results-header{
+  background-color: #445e88;
+  border-color: #475569;
+  color: white;
+}
+
 body.dark-mode .result-item{
   background-color: #1e293b;
   border-color: #475569;
@@ -637,7 +642,23 @@ body.dark-mode .form-group label {
 }
 
 body.dark-mode .form-group input {
-  background-color: #080a0e;
+  background-color: #1e293b;
   color: white;
   border-color: #475569;
+}
+
+body.dark-mode .delete-button {
+  background-color: #8a0606;
+  color: #e39797;
+}
+
+.cancel-button {
+  background-color: #e2e8f0;
+  color: #050404;
+  margin-right: 5px;
+}
+
+.save-button {
+  background-color: #0632a8;
+  color: white;
 }
