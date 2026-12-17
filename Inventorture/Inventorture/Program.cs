@@ -86,7 +86,6 @@ app.MapGet("/api/auth/me", (HttpContext http) =>
 
 app.Run();
 
-
 // Extremely Important!!!!!!! (DO NOT REMOVE!!!!) END OF TRY, EXCEPTION
 }
 catch (Exception e)
