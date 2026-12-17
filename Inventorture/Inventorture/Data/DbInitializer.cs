@@ -24,6 +24,9 @@ public static class DbInitializer
             user.PasswordHash = hasher.HashPassword(user, "password");
             db.Users.Add(user);
             
+            var max = new User { Username = "max" };
+            max.PasswordHash = hasher.HashPassword(max, "password");
+            db.Users.Add(max);
         }
 
         if (!await db.Items.AnyAsync())
